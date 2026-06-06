@@ -1,0 +1,301 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="default">
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <scene>
+      <shadows>false</shadows>
+    </scene>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose frame=''>0.0 0.0 15.0 0 1.5708 0</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+
+    <!-- ZEMİN -->
+    <model name="zemin">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <box><size>20 20 0.1</size></box>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <box><size>20 20 0.1</size></box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.5 0.5 0.5 1</diffuse>
+<physics type="ode">
+  <real_time_update_rate>1000.0</real_time_update_rate>
+  <max_step_size>0.001</max_step_size>
+  <real_time_factor>1</real_time_factor>
+  <ode>
+    <solver>
+      <type>quick</type>
+      <iters>150</iters>
+      <sor>1.4</sor>
+    </solver>
+    <constraints>
+      <cfm>0.00001</cfm>
+      <erp>0.2</erp>
+      <contact_max_correcting_vel>2000.0</contact_max_correcting_vel>
+      <contact_surface_layer>0.01</contact_surface_layer>
+    </constraints>
+  </ode>
+</physics>          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- DUVARLAR -->
+    <model name="duvar_kuzey">
+      <static>true</static>
+      <pose>0 8 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>20 0.2 2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>20 0.2 2</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="duvar_guney">
+      <static>true</static>
+      <pose>0 -8 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>20 0.2 2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>20 0.2 2</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="duvar_dogu">
+      <static>true</static>
+      <pose>8 0 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 20 2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 20 2</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="duvar_bati">
+      <static>true</static>
+      <pose>-8 0 1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.2 20 2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.2 20 2</size></box></geometry>
+          <material><ambient>0.8 0.8 0.8 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- RAF SIRA 1 -->
+    <model name="raf_1_zemin">
+      <static>true</static>
+      <pose>-4 3 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="raf_1_kat1">
+      <static>true</static>
+      <pose>-4 3 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="raf_1_kat2">
+      <static>true</static>
+      <pose>-4 3 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- RAF SIRA 2 -->
+    <model name="raf_2_zemin">
+      <static>true</static>
+      <pose>0 3 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="raf_2_kat1">
+      <static>true</static>
+      <pose>0 3 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="raf_2_kat2">
+      <static>true</static>
+      <pose>0 3 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- RAF SIRA 3 -->
+    <model name="raf_3_zemin">
+      <static>true</static>
+      <pose>4 3 0.1 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="raf_3_kat1">
+      <static>true</static>
+      <pose>4 3 0.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="raf_3_kat2">
+      <static>true</static>
+      <pose>4 3 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.3 4 0.05</size></box></geometry>
+          <material><ambient>0.6 0.4 0.2 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- KUTULAR -->
+    <model name="kutu_1"><static>true</static><pose>-4 2 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.2 0.5 0.8 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="kutu_2"><static>true</static><pose>-4 3 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.8 0.3 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="kutu_3"><static>true</static><pose>-4 4 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.2 0.8 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="kutu_4"><static>true</static><pose>0 2 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.8 0.8 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="kutu_5"><static>true</static><pose>0 4 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.6 0.2 0.8 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="kutu_6"><static>true</static><pose>4 3 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.4 0.4 0.4</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.4 0.4 0.4</size></box></geometry>
+          <material><ambient>0.2 0.6 0.6 1</ambient></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
