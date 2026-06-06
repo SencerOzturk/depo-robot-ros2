@@ -71,4 +71,4 @@ Open browser: http://localhost:5000
 | depo-robot | 16.1% |
 
 ## 👤 Author
-Muammet Sencer Öztürk
+Muhammed Sencer Öztürk
